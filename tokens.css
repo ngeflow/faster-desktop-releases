@@ -1,26 +1,60 @@
-/* tokens.css — the design system's single source of values.
-   Every colour, space and type value in styles.css must come from here. */
+/* tokens.css — ngeShare brand guideline tokens (pages 3–6, 10).
+   Light "Soft Digital Community" is the default; dark follows the OS.
+   Every colour, space and type value in styles.css comes from here. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Surfaces and ink */
-  --bg: #0e1116;
-  --surface: #161b22;
-  --fg: #e6edf3;
-  --muted: #8b949e;
-  --border: #262d36;
-  --accent: #4c8dff;
+  /* Brand palette */
+  --brand-navy: #0b0f3d;
+  --brand-blue: #3b82f6;
+  --brand-violet: #8b5cf6;
+  --brand-cyan: #22d3ee;
+  --brand-cloud: #f6f7ff;
+  --brand-sky: #dcebff;
+  --brand-lavender: #e8e1ff;
+  --brand-lilac: #c9b8ff;
+  --brand-purple: #6d3ce8;
+  --brand-yellow: #fde68a;
+  --brand-mint: #a7f3d0;
+  --brand-pink: #f9a8d4;
+  --brand-white: #ffffff;
+  --brand-gradient: linear-gradient(92deg, var(--brand-violet), var(--brand-blue) 52%, var(--brand-cyan));
 
-  /* Type */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Surfaces and ink (light) */
+  --bg: var(--brand-cloud);
+  --surface: var(--brand-white);
+  --fg: var(--brand-navy);
+  --muted: color-mix(in srgb, var(--brand-navy) 74%, var(--brand-cloud));
+  --border: color-mix(in srgb, var(--brand-navy) 20%, var(--brand-cloud));
+  --accent: var(--brand-purple);
+  --accent-ink: var(--brand-white);
+  --soft: var(--brand-lavender);
+  --sky: var(--brand-sky);
+  --code-bg: var(--brand-navy);
+  --code-fg: var(--brand-cloud);
+  --header-bg: color-mix(in srgb, var(--brand-white) 78%, transparent);
+  --shadow: 0 16px 40px color-mix(in srgb, var(--brand-navy) 9%, transparent);
+  --shadow-sm: 0 6px 20px color-mix(in srgb, var(--brand-navy) 7%, transparent);
+  --blob-opacity: 0.55;
+
+  /* Type: Poppins display, Inter body, Caveat hand accent */
+  --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: 'Poppins', 'Inter', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
-  --step-2: 1.563rem;
-  --step-3: 1.953rem;
-  --step-4: 2.441rem;
-  --leading-tight: 1.15;
+  --step-2: 1.5625rem;
+  --step-3: 1.953125rem;
+  --step-4: 2.44140625rem;
+  --step-5: 3.0517578125rem;
+  --leading-tight: 1.13;
   --leading-body: 1.55;
+  --weight-body: 400;
+  --weight-medium: 500;
+  --weight-display: 600;
+  --weight-bold: 700;
+  --weight-extra: 800;
 
   /* Space and shape */
   --space-1: 4px;
@@ -29,6 +63,33 @@
   --space-4: 24px;
   --space-5: 40px;
   --space-6: 64px;
-  --radius: 10px;
-  --measure: 68ch;
+  --space-7: 96px;
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-round: 999px;
+  --measure: 64ch;
+  --measure-lead: 47ch;
+  --touch: 44px;
+}
+
+/* Dark: "Neon Holographic" on Midnight Navy */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: var(--brand-navy);
+    --surface: color-mix(in srgb, var(--brand-navy) 90%, var(--brand-cloud));
+    --fg: var(--brand-cloud);
+    --muted: color-mix(in srgb, var(--brand-cloud) 76%, var(--brand-navy));
+    --border: color-mix(in srgb, var(--brand-cloud) 26%, var(--brand-navy));
+    --accent: var(--brand-lilac);
+    --accent-ink: var(--brand-navy);
+    --soft: color-mix(in srgb, var(--brand-lavender) 16%, var(--brand-navy));
+    --sky: color-mix(in srgb, var(--brand-sky) 14%, var(--brand-navy));
+    --code-bg: color-mix(in srgb, var(--brand-navy) 82%, var(--brand-black, #000));
+    --header-bg: color-mix(in srgb, var(--brand-navy) 82%, transparent);
+    --shadow: 0 16px 40px color-mix(in srgb, #000 38%, transparent);
+    --shadow-sm: 0 6px 20px color-mix(in srgb, #000 30%, transparent);
+    --blob-opacity: 0.8;
+  }
 }
