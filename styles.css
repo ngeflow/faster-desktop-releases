@@ -47,9 +47,9 @@ a:hover { color: var(--accent); }
   white-space: nowrap;
 }
 
-/* Ambient aurora wash and slow wave ribbons.
-   Motion contract: 84s+ cycles, small lateral travel, transform only.
-   Wave shapes stay visible; motion is slow, smooth, and not jittery. */
+/* PS4-style ambient light: soft brand glow and slow luminous ribbons.
+   Motion contract: 78s+ stream cycles, transform only; light pulses travel
+   along the streams over 34s+. Static under reduced motion. */
 .aurora {
   position: fixed;
   inset: 0;
@@ -118,33 +118,67 @@ a:hover { color: var(--accent); }
   to { transform: translate3d(1%, -1.5%, 0) scale(0.99); }
 }
 
-/* Slow wave travel: each ribbon slides laterally at a different rate.
-   Paths extend past both edges, so no gap or hard edge appears. */
-.aurora__waves {
+/* Flowing light ribbons (PS4-style): broad blurred streams with a bright
+   core. Each stream drifts slowly along its own direction; paths extend
+   past both edges, so no gap or hard edge appears. */
+.aurora__lights {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
-  opacity: var(--wave-opacity);
+  opacity: var(--light-opacity);
 }
 
-.wave { transform-box: fill-box; transform-origin: center; }
+.light-stream { transform-box: fill-box; transform-origin: center; }
 
-.wave--back { animation: wave-flow-a 132s ease-in-out infinite alternate; }
-.wave--crest { animation: wave-flow-b 108s ease-in-out infinite alternate-reverse; }
-.wave--mid { animation: wave-flow-a 84s ease-in-out infinite alternate-reverse; }
-.wave--front { animation: wave-flow-b 96s ease-in-out infinite alternate; }
+.light-stream--top { animation: light-flow-a 118s ease-in-out infinite alternate; }
+.light-stream--main { animation: light-flow-b 92s ease-in-out infinite alternate; }
+.light-stream--low { animation: light-flow-a 104s ease-in-out infinite alternate-reverse; }
 
-@keyframes wave-flow-a {
-  from { transform: translate3d(-2.2%, 0.6%, 0); }
-  to { transform: translate3d(2.2%, -0.8%, 0); }
+@keyframes light-flow-a {
+  from { transform: translate3d(-2.4%, 0.8%, 0); }
+  to { transform: translate3d(2.4%, -0.8%, 0); }
 }
 
-@keyframes wave-flow-b {
-  from { transform: translate3d(1.8%, -0.5%, 0); }
-  to { transform: translate3d(-1.8%, 0.7%, 0); }
+@keyframes light-flow-b {
+  from { transform: translate3d(2%, -0.6%, 0); }
+  to { transform: translate3d(-2%, 0.8%, 0); }
 }
+
+/* Bright pulses travel along the stream cores. */
+.light-pulse {
+  stroke-dasharray: 230 1420;
+  animation: light-pulse-travel 38s linear infinite;
+}
+
+.light-pulse--b {
+  stroke-dasharray: 190 1460;
+  animation-duration: 47s;
+  animation-delay: -19s;
+}
+
+@keyframes light-pulse-travel {
+  to { stroke-dashoffset: -1650; }
+}
+
+/* Drifting sparks: slow float and gentle brightness change. */
+.spark { transform-box: fill-box; transform-origin: center; }
+
+.spark--a { animation: spark-drift-a 17s ease-in-out infinite alternate; }
+.spark--b { animation: spark-drift-b 23s ease-in-out infinite alternate-reverse; }
+.spark--c { animation: spark-drift-a 29s ease-in-out infinite alternate-reverse; }
+
+@keyframes spark-drift-a {
+  from { transform: translate3d(-6px, 4px, 0); opacity: 0.35; }
+  to { transform: translate3d(6px, -5px, 0); opacity: 0.85; }
+}
+
+@keyframes spark-drift-b {
+  from { transform: translate3d(5px, -4px, 0); opacity: 0.8; }
+  to { transform: translate3d(-5px, 5px, 0); opacity: 0.4; }
+}
+
 
 .site-header,
 main,
@@ -688,6 +722,8 @@ main,
   .aurora__blob--blue { left: -9rem; }
   .aurora__blob--cyan { bottom: -9rem; }
   .aurora__blob--lavender { width: 22rem; height: 22rem; }
+  /* Streams start lower on phones, so bright cores stay clear of hero text. */
+  .aurora__lights { top: 16%; height: 84%; }
 }
 
 /* Breakpoints: sm 480 / md 768 / lg 1024 */
@@ -795,5 +831,7 @@ main,
   .button { transition: none; }
   .button:active { transform: none; }
   .aurora__blob,
-  .wave { animation: none; }
+  .light-stream,
+  .light-pulse,
+  .spark { animation: none; }
 }

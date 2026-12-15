@@ -24,38 +24,76 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- Ambient brand wash plus slow wave ribbons: 84s+ cycles. Static under reduced motion. -->
+    <!-- PS4-style ambient light: soft brand glow, flowing luminous ribbons, drifting sparks.
+         All motion is slow (78s+ cycles) and static under reduced motion. -->
     <div class="aurora" aria-hidden="true">
       <div class="aurora__blob aurora__blob--violet"></div>
       <div class="aurora__blob aurora__blob--blue"></div>
       <div class="aurora__blob aurora__blob--cyan"></div>
       <div class="aurora__blob aurora__blob--lavender"></div>
-      <svg class="aurora__waves" viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
+      <svg class="aurora__lights" viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
         <defs>
-          <linearGradient id="wave-stroke" x1="0" y1="0" x2="1" y2="0">
+          <linearGradient id="light-band" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stop-color="var(--brand-violet)" stop-opacity="0" />
-            <stop offset="22%" stop-color="var(--brand-violet)" stop-opacity="0.75" />
-            <stop offset="55%" stop-color="var(--brand-blue)" stop-opacity="0.85" />
-            <stop offset="82%" stop-color="var(--brand-cyan)" stop-opacity="0.7" />
+            <stop offset="20%" stop-color="var(--brand-violet)" stop-opacity="0.5" />
+            <stop offset="48%" stop-color="var(--brand-blue)" stop-opacity="0.55" />
+            <stop offset="74%" stop-color="var(--brand-cyan)" stop-opacity="0.5" />
             <stop offset="100%" stop-color="var(--brand-cyan)" stop-opacity="0" />
           </linearGradient>
-          <linearGradient id="wave-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="var(--brand-violet)" stop-opacity="0.28" />
-            <stop offset="55%" stop-color="var(--brand-blue)" stop-opacity="0.16" />
-            <stop offset="100%" stop-color="var(--brand-cyan)" stop-opacity="0.05" />
+          <linearGradient id="light-core" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--brand-white)" stop-opacity="0" />
+            <stop offset="28%" stop-color="var(--brand-white)" stop-opacity="0.85" />
+            <stop offset="58%" stop-color="var(--brand-sky)" stop-opacity="0.8" />
+            <stop offset="82%" stop-color="var(--brand-white)" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="var(--brand-white)" stop-opacity="0" />
           </linearGradient>
+          <filter id="light-soft" x="-20%" y="-60%" width="140%" height="220%">
+            <feGaussianBlur stdDeviation="22" />
+          </filter>
+          <filter id="light-glow" x="-20%" y="-80%" width="140%" height="260%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
         </defs>
-        <g class="wave wave--back">
-          <path d="M-240 640 C60 560 340 720 700 630 C1030 548 1320 690 1680 610 L1680 980 L-240 980 Z" fill="url(#wave-fill)" />
+
+        <!-- Broad luminous streams -->
+        <g class="light-stream light-stream--top" filter="url(#light-soft)">
+          <path d="M-260 360 C360 300 760 210 1120 160 C1330 130 1540 105 1700 92 L1700 40 C1520 52 1310 78 1100 108 C740 158 360 250 -260 305 Z" fill="url(#light-band)" opacity="0.55" />
         </g>
-        <g class="wave wave--crest">
-          <path d="M-240 560 C160 490 430 625 780 545 C1090 475 1370 600 1680 525" fill="none" stroke="url(#wave-stroke)" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
+        <g class="light-stream light-stream--main" filter="url(#light-soft)">
+          <path d="M-260 700 C240 620 620 520 980 430 C1220 372 1480 330 1700 300 L1700 210 C1460 240 1200 285 950 345 C600 430 260 540 -260 620 Z" fill="url(#light-band)" />
         </g>
-        <g class="wave wave--mid">
-          <path d="M-240 625 C80 540 360 705 720 615 C1050 535 1340 675 1680 595" fill="none" stroke="url(#wave-stroke)" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+        <g class="light-stream light-stream--low" filter="url(#light-soft)">
+          <path d="M-260 830 C300 760 700 650 1080 560 C1300 508 1520 470 1700 440 L1700 380 C1500 405 1280 445 1060 495 C690 580 320 690 -260 770 Z" fill="url(#light-band)" opacity="0.75" />
         </g>
-        <g class="wave wave--front">
-          <path d="M-240 710 C120 635 420 775 790 690 C1110 618 1390 745 1680 675" fill="none" stroke="url(#wave-stroke)" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+
+        <!-- Bright cores -->
+        <g class="light-stream light-stream--main" fill="none" stroke-linecap="round">
+          <path d="M-260 660 C240 575 620 475 980 385 C1230 322 1480 282 1700 255" stroke="url(#light-core)" stroke-width="14" opacity="0.32" filter="url(#light-glow)" />
+          <path d="M-260 660 C240 575 620 475 980 385 C1230 322 1480 282 1700 255" stroke="url(#light-core)" stroke-width="3" opacity="0.4" />
+        </g>
+        <g class="light-stream light-stream--low" fill="none" stroke-linecap="round">
+          <path d="M-260 800 C300 725 700 610 1080 520 C1300 468 1520 430 1700 410" stroke="url(#light-core)" stroke-width="10" opacity="0.26" filter="url(#light-glow)" />
+          <path d="M-260 800 C300 725 700 610 1080 520 C1300 468 1520 430 1700 410" stroke="url(#light-core)" stroke-width="2.5" opacity="0.32" />
+        </g>
+
+        <!-- Travelling light pulses along the streams -->
+        <path class="light-pulse light-pulse--a" d="M-260 660 C240 575 620 475 980 385 C1230 322 1480 282 1700 255" fill="none" stroke="url(#light-core)" stroke-width="6" stroke-linecap="round" filter="url(#light-glow)" />
+        <path class="light-pulse light-pulse--b" d="M-260 800 C300 725 700 610 1080 520 C1300 468 1520 430 1700 410" fill="none" stroke="url(#light-core)" stroke-width="5" stroke-linecap="round" filter="url(#light-glow)" />
+
+        <!-- Drifting sparks -->
+        <g fill="var(--brand-white)">
+          <circle class="spark spark--a" cx="220" cy="180" r="2.2" opacity="0.7" />
+          <circle class="spark spark--b" cx="480" cy="110" r="1.6" opacity="0.55" />
+          <circle class="spark spark--c" cx="760" cy="240" r="2.6" opacity="0.65" />
+          <circle class="spark spark--a" cx="1080" cy="150" r="1.8" opacity="0.6" />
+          <circle class="spark spark--b" cx="1290" cy="300" r="2.2" opacity="0.5" />
+          <circle class="spark spark--c" cx="340" cy="420" r="1.5" opacity="0.5" />
+          <circle class="spark spark--b" cx="620" cy="520" r="2" opacity="0.55" />
+          <circle class="spark spark--a" cx="940" cy="600" r="1.6" opacity="0.6" />
+          <circle class="spark spark--c" cx="150" cy="640" r="2.4" opacity="0.5" />
+          <circle class="spark spark--b" cx="1220" cy="720" r="2" opacity="0.55" />
+          <circle class="spark spark--a" cx="820" cy="90" r="1.4" opacity="0.5" />
+          <circle class="spark spark--c" cx="420" cy="780" r="1.8" opacity="0.5" />
         </g>
       </svg>
     </div>
