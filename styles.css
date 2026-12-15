@@ -182,7 +182,7 @@ main,
 .site-nav::-webkit-scrollbar { display: none; }
 
 .site-nav a { flex-shrink: 0; white-space: nowrap; }
-.site-nav a:last-child { margin-right: var(--space-4); }
+.site-nav a:last-child { margin-right: var(--space-6); }
 
 .site-nav a {
   display: inline-flex;
@@ -686,7 +686,7 @@ main,
   .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-6); align-items: center; }
 }
 
-/* Hero side panel: guideline "Windows Note Bar" component, decorative duplicate of release notes */
+/* Hero side panel: rounded note-bar card (guideline p.10 component family), decorative */
 .note-panel {
   display: none;
   margin: 0;
