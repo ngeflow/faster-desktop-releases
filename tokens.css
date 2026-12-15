@@ -39,6 +39,7 @@
   --shadow: 0 16px 40px color-mix(in srgb, var(--brand-navy) 9%, transparent);
   --shadow-sm: 0 6px 20px color-mix(in srgb, var(--brand-navy) 7%, transparent);
   --blob-opacity: 0.55;
+  --wave-opacity: 0.55;
 
   /* Type: Poppins display, Inter body, Caveat hand accent */
   --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -95,5 +96,6 @@
     --shadow: 0 16px 40px color-mix(in srgb, #000 38%, transparent);
     --shadow-sm: 0 6px 20px color-mix(in srgb, #000 30%, transparent);
     --blob-opacity: 0.45;
+    --wave-opacity: 0.42;
   }
 }

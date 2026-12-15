@@ -24,12 +24,40 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- Ambient brand wash: 90s+ drift, barely perceptible. Static under reduced motion. -->
+    <!-- Ambient brand wash plus slow wave ribbons: 84s+ cycles. Static under reduced motion. -->
     <div class="aurora" aria-hidden="true">
       <div class="aurora__blob aurora__blob--violet"></div>
       <div class="aurora__blob aurora__blob--blue"></div>
       <div class="aurora__blob aurora__blob--cyan"></div>
       <div class="aurora__blob aurora__blob--lavender"></div>
+      <svg class="aurora__waves" viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="wave-stroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--brand-violet)" stop-opacity="0" />
+            <stop offset="22%" stop-color="var(--brand-violet)" stop-opacity="0.75" />
+            <stop offset="55%" stop-color="var(--brand-blue)" stop-opacity="0.85" />
+            <stop offset="82%" stop-color="var(--brand-cyan)" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="var(--brand-cyan)" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="wave-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--brand-violet)" stop-opacity="0.28" />
+            <stop offset="55%" stop-color="var(--brand-blue)" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="var(--brand-cyan)" stop-opacity="0.05" />
+          </linearGradient>
+        </defs>
+        <g class="wave wave--back">
+          <path d="M-240 640 C60 560 340 720 700 630 C1030 548 1320 690 1680 610 L1680 980 L-240 980 Z" fill="url(#wave-fill)" />
+        </g>
+        <g class="wave wave--crest">
+          <path d="M-240 560 C160 490 430 625 780 545 C1090 475 1370 600 1680 525" fill="none" stroke="url(#wave-stroke)" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
+        </g>
+        <g class="wave wave--mid">
+          <path d="M-240 625 C80 540 360 705 720 615 C1050 535 1340 675 1680 595" fill="none" stroke="url(#wave-stroke)" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+        </g>
+        <g class="wave wave--front">
+          <path d="M-240 710 C120 635 420 775 790 690 C1110 618 1390 745 1680 675" fill="none" stroke="url(#wave-stroke)" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+        </g>
+      </svg>
     </div>
 
     <header class="site-header">

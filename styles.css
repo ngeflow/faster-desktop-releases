@@ -47,9 +47,9 @@ a:hover { color: var(--accent); }
   white-space: nowrap;
 }
 
-/* Ambient aurora wash.
-   Motion contract: 90s+ cycles, ≤2.5% travel, transform/opacity only.
-   You notice the light changes over a minute, never a moving shape. */
+/* Ambient aurora wash and slow wave ribbons.
+   Motion contract: 84s+ cycles, small lateral travel, transform only.
+   Wave shapes stay visible; motion is slow, smooth, and not jittery. */
 .aurora {
   position: fixed;
   inset: 0;
@@ -116,6 +116,34 @@ a:hover { color: var(--accent); }
 @keyframes aurora-drift-c {
   from { transform: translate3d(-1%, 1.5%, 0) scale(1.02); }
   to { transform: translate3d(1%, -1.5%, 0) scale(0.99); }
+}
+
+/* Slow wave travel: each ribbon slides laterally at a different rate.
+   Paths extend past both edges, so no gap or hard edge appears. */
+.aurora__waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: var(--wave-opacity);
+}
+
+.wave { transform-box: fill-box; transform-origin: center; }
+
+.wave--back { animation: wave-flow-a 132s ease-in-out infinite alternate; }
+.wave--crest { animation: wave-flow-b 108s ease-in-out infinite alternate-reverse; }
+.wave--mid { animation: wave-flow-a 84s ease-in-out infinite alternate-reverse; }
+.wave--front { animation: wave-flow-b 96s ease-in-out infinite alternate; }
+
+@keyframes wave-flow-a {
+  from { transform: translate3d(-2.2%, 0.6%, 0); }
+  to { transform: translate3d(2.2%, -0.8%, 0); }
+}
+
+@keyframes wave-flow-b {
+  from { transform: translate3d(1.8%, -0.5%, 0); }
+  to { transform: translate3d(-1.8%, 0.7%, 0); }
 }
 
 .site-header,
@@ -766,5 +794,6 @@ main,
   html { scroll-behavior: auto; }
   .button { transition: none; }
   .button:active { transform: none; }
-  .aurora__blob { animation: none; }
+  .aurora__blob,
+  .wave { animation: none; }
 }
