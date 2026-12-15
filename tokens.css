@@ -14,6 +14,8 @@
   --brand-lavender: #e8e1ff;
   --brand-lilac: #c9b8ff;
   --brand-purple: #6d3ce8;
+  --brand-neon: #c084fc;
+  --brand-black: #000000;
   --brand-yellow: #fde68a;
   --brand-mint: #a7f3d0;
   --brand-pink: #f9a8d4;
@@ -82,11 +84,11 @@
     --fg: var(--brand-cloud);
     --muted: color-mix(in srgb, var(--brand-cloud) 76%, var(--brand-navy));
     --border: color-mix(in srgb, var(--brand-cloud) 26%, var(--brand-navy));
-    --accent: var(--brand-lilac);
+    --accent: var(--brand-neon);
     --accent-ink: var(--brand-navy);
     --soft: color-mix(in srgb, var(--brand-lavender) 16%, var(--brand-navy));
     --sky: color-mix(in srgb, var(--brand-sky) 14%, var(--brand-navy));
-    --code-bg: color-mix(in srgb, var(--brand-navy) 82%, var(--brand-black, #000));
+    --code-bg: color-mix(in srgb, var(--brand-navy) 82%, var(--brand-black));
     --header-bg: color-mix(in srgb, var(--brand-navy) 82%, transparent);
     --shadow: 0 16px 40px color-mix(in srgb, #000 38%, transparent);
     --shadow-sm: 0 6px 20px color-mix(in srgb, #000 30%, transparent);

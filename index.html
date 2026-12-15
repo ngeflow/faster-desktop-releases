@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ngeshare Desktop — Download</title>
     <meta name="description" content="Download Ngeshare Desktop for macOS (Apple Silicon), Windows, or Linux." />
-    <link rel="preload" href="./assets/fonts/poppins-700.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="./assets/fonts/inter-400.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="canonical" href="https://ngeflow.github.io/faster-desktop-releases/" />
+    <meta name="theme-color" content="#f6f7ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f3d" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ngeshare Desktop — Download" />
+    <meta property="og:description" content="Download Ngeshare Desktop for macOS (Apple Silicon), Windows, or Linux." />
+    <meta property="og:url" content="https://ngeflow.github.io/faster-desktop-releases/" />
+    <meta property="og:image" content="https://ngeflow.github.io/faster-desktop-releases/assets/logo-gradient-sm.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preload" href="./assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -22,8 +32,10 @@
     <header class="site-header">
       <div class="wrap site-header__inner">
         <a class="brand" href="#top" aria-label="Ngeshare Desktop home">
-          <img class="brand__logo brand__logo--light" src="./assets/logo-gradient.png" width="1075" height="232" alt="ngeShare" />
-          <img class="brand__logo brand__logo--dark" src="./assets/logo-white.png" width="2334" height="331" alt="" aria-hidden="true" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-white-sm.png" />
+            <img class="brand__logo" src="./assets/logo-charcoal-sm.png" width="480" height="162" alt="ngeShare" />
+          </picture>
         </a>
         <nav class="site-nav" aria-label="Primary">
           <a href="#download">Download</a>
@@ -41,24 +53,45 @@
     <main id="top">
       <!-- HERO -->
       <section class="hero wrap" aria-labelledby="page-title">
-        <p class="eyebrow">Native app &middot; macOS &middot; Windows &middot; Linux</p>
+        <div class="hero__copy">
+        <p class="eyebrow">macOS &middot; Windows &middot; Linux</p>
         <h1 class="hero__title" id="page-title">
           Ngeshare <span class="grad">Desktop</span>
           <span class="hero__hand">belajar, berbagi, bertumbuh bersama</span>
         </h1>
         <p class="hero__lede">Native desktop app for the Ngeshare learning platform. Vibes feed, next-session scheduling, offline video resume, and a rebuilt media viewer.</p>
-        <p class="release-line" aria-live="polite">
+        <p class="release-line">
           <strong class="release-line__version">v0.16.11</strong>
           <span class="release-line__note">Fullscreen skip-button fix, quiz fixes, online session detail fix.</span>
         </p>
         <div class="hero__actions">
           <a class="button button--primary" id="primary-download" href="https://ngeflow.github.io/faster-desktop-releases/downloads/0.16.11/Ngeshare-Desktop-0.16.11-aarch64.dmg">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span id="primary-label">Download for macOS</span>
+            <span id="primary-label" aria-live="polite">Download for macOS</span>
           </a>
           <a class="button" href="#changelog">What&rsquo;s new</a>
         </div>
         <p class="hero__meta">Apple Silicon <span aria-hidden="true">&middot;</span> Windows 64-bit <span aria-hidden="true">&middot;</span> Linux .deb &nbsp;&mdash;&nbsp; unsigned build, see <a href="#setup">first-time open</a>.</p>
+        </div>
+        <figure class="note-panel" aria-hidden="true">
+          <div class="note-panel__bar">
+            <span class="note-panel__dot note-panel__dot--pink"></span>
+            <span class="note-panel__dot note-panel__dot--yellow"></span>
+            <span class="note-panel__dot note-panel__dot--mint"></span>
+            <span class="note-panel__title">Release notes &middot; v0.16.11</span>
+          </div>
+          <div class="note-panel__body">
+            <div class="note-panel__brand">
+              <img src="./assets/logo-white-sm.png" width="480" height="68" alt="" />
+              <p>Focus belajar, tanpa gangguan.<br />Perbaikan terbaru di rilis ini:</p>
+            </div>
+            <ul class="note-panel__list">
+              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fullscreen skip buttons no longer block player controls</li>
+              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quiz fixes across question and result screens</li>
+              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hangout Online session detail screen fix</li>
+            </ul>
+          </div>
+        </figure>
       </section>
 
       <!-- DOWNLOAD -->
@@ -92,7 +125,7 @@
             </li>
             <li class="platform">
               <div class="platform__head">
-                <span class="platform__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5 10.5 4.6v7H4zM11.5 4.5 20 3.5v8H11.5zM4 12.5h6.5v7L4 18.5zM11.5 12.5H20v8l-8.5-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                <span class="platform__icon platform__icon--sky" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5 10.5 4.6v7H4zM11.5 4.5 20 3.5v8H11.5zM4 12.5h6.5v7L4 18.5zM11.5 12.5H20v8l-8.5-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
                 <div>
                   <h3>Windows</h3>
                   <p>64-bit &middot; .exe</p>
@@ -103,7 +136,7 @@
             </li>
             <li class="platform">
               <div class="platform__head">
-                <span class="platform__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5 13.8 12l-1.8 2-1.8-2zM9 9.5H7.5M16.5 9.5H15M9.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                <span class="platform__icon platform__icon--mint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5 13.8 12l-1.8 2-1.8-2zM9 9.5H7.5M16.5 9.5H15M9.5 15.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
                 <div>
                   <h3>Linux</h3>
                   <p>amd64 &middot; .deb</p>
@@ -191,7 +224,7 @@
 
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
-        <img class="footer__logo" src="./assets/logo-white.png" width="2334" height="331" alt="ngeShare" />
+        <img class="footer__logo" src="./assets/logo-white-sm.png" width="480" height="68" alt="ngeShare" />
         <a class="all-versions" href="https://github.com/ngeflow/faster-desktop-releases/tree/main/downloads">All versions on GitHub</a>
         <p>Ngeshare Desktop &middot; unsigned build &mdash; see <a href="#setup">first-time open</a>.</p>
       </div>
