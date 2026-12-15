@@ -6,6 +6,7 @@
     <title>Ngeshare Desktop — Download</title>
     <meta name="description" content="Download Ngeshare Desktop for macOS (Apple Silicon), Windows, or Linux." />
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
     <link rel="canonical" href="https://ngeflow.github.io/faster-desktop-releases/" />
     <meta name="theme-color" content="#f6f7ff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0f3d" media="(prefers-color-scheme: dark)" />
@@ -13,7 +14,9 @@
     <meta property="og:title" content="Ngeshare Desktop — Download" />
     <meta property="og:description" content="Download Ngeshare Desktop for macOS (Apple Silicon), Windows, or Linux." />
     <meta property="og:url" content="https://ngeflow.github.io/faster-desktop-releases/" />
-    <meta property="og:image" content="https://ngeflow.github.io/faster-desktop-releases/assets/logo-gradient-sm.png" />
+    <meta property="og:image" content="https://ngeflow.github.io/faster-desktop-releases/assets/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary" />
     <link rel="preload" href="./assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -34,7 +37,7 @@
         <a class="brand" href="#top" aria-label="Ngeshare Desktop home">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-white-sm.png" />
-            <img class="brand__logo" src="./assets/logo-charcoal-sm.png" width="480" height="162" alt="ngeShare" />
+            <img class="brand__logo" src="./assets/logo-charcoal-sm.png" width="480" height="68" alt="ngeShare" />
           </picture>
         </a>
         <nav class="site-nav" aria-label="Primary">
@@ -67,7 +70,7 @@
         <div class="hero__actions">
           <a class="button button--primary" id="primary-download" href="https://ngeflow.github.io/faster-desktop-releases/downloads/0.16.11/Ngeshare-Desktop-0.16.11-aarch64.dmg">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span id="primary-label" aria-live="polite">Download for macOS</span>
+            <span id="primary-label">Download for macOS</span>
           </a>
           <a class="button" href="#changelog">What&rsquo;s new</a>
         </div>
@@ -82,13 +85,16 @@
           </div>
           <div class="note-panel__body">
             <div class="note-panel__brand">
-              <img src="./assets/logo-white-sm.png" width="480" height="68" alt="" />
-              <p>Focus belajar, tanpa gangguan.<br />Perbaikan terbaru di rilis ini:</p>
+              <picture>
+                <source media="(min-width: 1024px)" srcset="./assets/logo-white-sm.png" />
+                <img src="./assets/favicon.png" width="64" height="64" alt="" />
+              </picture>
+              <p>Di dalam aplikasi:</p>
             </div>
             <ul class="note-panel__list">
-              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Fullscreen skip buttons no longer block player controls</li>
-              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Quiz fixes across question and result screens</li>
-              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hangout Online session detail screen fix</li>
+              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Vibes feed — posts, likes, and a mosaic media grid</li>
+              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Hangout Online — book the next session in advance</li>
+              <li><span class="note-panel__check"><svg viewBox="0 0 24 24"><path d="M4 12.5 10 18 20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Offline video — resume exactly where you stopped</li>
             </ul>
           </div>
         </figure>

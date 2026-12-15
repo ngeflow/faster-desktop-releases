@@ -32,6 +32,7 @@
   --accent-ink: var(--brand-white);
   --soft: var(--brand-lavender);
   --sky: var(--brand-sky);
+  --tint-mint: color-mix(in srgb, var(--brand-mint) 45%, var(--brand-white));
   --code-bg: var(--brand-navy);
   --code-fg: var(--brand-cloud);
   --header-bg: color-mix(in srgb, var(--brand-white) 78%, transparent);
@@ -86,12 +87,13 @@
     --border: color-mix(in srgb, var(--brand-cloud) 26%, var(--brand-navy));
     --accent: var(--brand-neon);
     --accent-ink: var(--brand-navy);
-    --soft: color-mix(in srgb, var(--brand-lavender) 16%, var(--brand-navy));
-    --sky: color-mix(in srgb, var(--brand-sky) 14%, var(--brand-navy));
+    --soft: color-mix(in srgb, var(--brand-lavender) 22%, var(--brand-navy));
+    --sky: color-mix(in srgb, var(--brand-sky) 22%, var(--brand-navy));
+    --tint-mint: color-mix(in srgb, var(--brand-mint) 22%, var(--brand-navy));
     --code-bg: color-mix(in srgb, var(--brand-navy) 82%, var(--brand-black));
     --header-bg: color-mix(in srgb, var(--brand-navy) 82%, transparent);
     --shadow: 0 16px 40px color-mix(in srgb, #000 38%, transparent);
     --shadow-sm: 0 6px 20px color-mix(in srgb, #000 30%, transparent);
-    --blob-opacity: 0.8;
+    --blob-opacity: 0.45;
   }
 }

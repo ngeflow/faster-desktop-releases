@@ -175,11 +175,14 @@ main,
   order: 3;
   overflow-x: auto;
   scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, var(--brand-black) 85%, transparent);
+  mask-image: linear-gradient(to right, var(--brand-black) 85%, transparent);
 }
 
 .site-nav::-webkit-scrollbar { display: none; }
 
 .site-nav a { flex-shrink: 0; white-space: nowrap; }
+.site-nav a:last-child { margin-right: var(--space-4); }
 
 .site-nav a {
   display: inline-flex;
@@ -317,7 +320,7 @@ main,
   font-size: var(--step--1);
 }
 
-.hero__meta a { color: var(--fg); font-weight: var(--weight-medium); }
+.hero__meta a { color: var(--fg); font-weight: var(--weight-medium); white-space: nowrap; }
 
 /* Buttons */
 .button {
@@ -481,8 +484,7 @@ main,
 .platform__icon svg { width: var(--space-4); height: var(--space-4); }
 
 .platform__icon--sky { background: var(--sky); }
-.platform__icon--mint { background: color-mix(in srgb, var(--brand-mint) 45%, var(--surface)); }
-.platform__icon--pink { background: color-mix(in srgb, var(--brand-pink) 40%, var(--surface)); }
+.platform__icon--mint { background: var(--tint-mint); }
 
 .platform__head h3 { margin: 0; font-size: var(--step-0); }
 
@@ -650,6 +652,16 @@ main,
 
 .site-footer p a { color: var(--brand-cloud); }
 
+/* Phones: smaller blobs so one wash never fills the whole viewport
+   (keeps background luminance low behind body text in dark mode). */
+@media (max-width: 767px) {
+  .aurora__blob { width: 24rem; height: 24rem; }
+  .aurora__blob--violet { top: -11rem; right: -7rem; }
+  .aurora__blob--blue { left: -9rem; }
+  .aurora__blob--cyan { bottom: -9rem; }
+  .aurora__blob--lavender { width: 22rem; height: 22rem; }
+}
+
 /* Breakpoints: sm 480 / md 768 / lg 1024 */
 @media (min-width: 480px) {
   .button--large { width: auto; }
@@ -657,7 +669,8 @@ main,
 }
 
 @media (min-width: 768px) {
-  .site-nav { flex-basis: auto; order: 0; flex-wrap: wrap; overflow-x: visible; }
+  .site-nav { flex-basis: auto; order: 0; flex-wrap: wrap; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
+  .site-nav a:last-child { margin-right: 0; }
   .section { scroll-margin-top: calc(var(--space-6) + var(--space-3)); }
   .wrap { padding-left: var(--space-5); padding-right: var(--space-5); }
   .platform-list { grid-template-columns: 1fr 1fr 1fr; }
