@@ -165,18 +165,18 @@ a:hover { color: var(--accent); }
 /* Drifting sparks: slow float and gentle brightness change. */
 .spark { transform-box: fill-box; transform-origin: center; }
 
-.spark--a { animation: spark-drift-a 17s ease-in-out infinite alternate; }
-.spark--b { animation: spark-drift-b 23s ease-in-out infinite alternate-reverse; }
-.spark--c { animation: spark-drift-a 29s ease-in-out infinite alternate-reverse; }
+.spark--a { animation: spark-drift-a 67s ease-in-out infinite alternate; }
+.spark--b { animation: spark-drift-b 83s ease-in-out infinite alternate-reverse; }
+.spark--c { animation: spark-drift-a 97s ease-in-out infinite alternate-reverse; }
 
 @keyframes spark-drift-a {
-  from { transform: translate3d(-6px, 4px, 0); opacity: 0.35; }
-  to { transform: translate3d(6px, -5px, 0); opacity: 0.85; }
+  from { transform: translate3d(-6px, 4px, 0); opacity: 0.45; }
+  to { transform: translate3d(6px, -5px, 0); opacity: 0.6; }
 }
 
 @keyframes spark-drift-b {
-  from { transform: translate3d(5px, -4px, 0); opacity: 0.8; }
-  to { transform: translate3d(-5px, 5px, 0); opacity: 0.4; }
+  from { transform: translate3d(5px, -4px, 0); opacity: 0.6; }
+  to { transform: translate3d(-5px, 5px, 0); opacity: 0.48; }
 }
 
 

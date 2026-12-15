@@ -96,6 +96,6 @@
     --shadow: 0 16px 40px color-mix(in srgb, #000 38%, transparent);
     --shadow-sm: 0 6px 20px color-mix(in srgb, #000 30%, transparent);
     --blob-opacity: 0.45;
-    --light-opacity: 0.62;
+    --light-opacity: 0.35;
   }
 }
