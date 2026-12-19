@@ -1,6 +1,6 @@
 # Ngeshare Desktop — Releases
 
-Public distribution point for **Ngeshare Desktop**, the Tauri-wrapped desktop build of the Ngeshare learning platform.
+Public distribution point for **Ngeshare Desktop**, the desktop build of the Ngeshare learning platform (a Go app since 1.0.0; 0.16.x and older were Tauri).
 
 > Source code lives in the private repo `ngeflow/faster-desktop`. This repo only hosts the download page and release binaries.
 
@@ -8,10 +8,13 @@ Public distribution point for **Ngeshare Desktop**, the Tauri-wrapped desktop bu
 
 Landing page: https://ngeflow.github.io/faster-desktop-releases/
 
-Evergreen direct links (always point at the latest release):
+Direct links to the current release (1.0.0):
 
-- macOS (Apple Silicon): https://github.com/ngeflow/faster-desktop-releases/releases/latest/download/Ngeshare-Desktop-0.16.5-aarch64.dmg
-- Windows (x64): https://github.com/ngeflow/faster-desktop-releases/releases/latest/download/Ngeshare-Desktop-0.16.5-x64-setup.exe
+- macOS (Apple Silicon): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.0/Ngeshare-Desktop-1.0.0-aarch64.dmg
+- Windows (x64): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.0/Ngeshare-Desktop-1.0.0-x64-setup.exe
+- Linux (amd64 .deb): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.0/Ngeshare-Desktop-1.0.0-amd64.deb
+
+From 1.0.0 the app updates itself (signed updates from the `mygo-v*` GitHub releases here). Installs of 0.16.x cannot update into it: install 1.0.0 once by hand.
 
 ## Docs
 
