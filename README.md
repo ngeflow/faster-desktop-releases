@@ -8,13 +8,13 @@ Public distribution point for **Ngeshare Desktop**, the desktop build of the Nge
 
 Landing page: https://ngeflow.github.io/faster-desktop-releases/
 
-Direct links to the current release (1.0.0):
+Direct links to the current release (1.0.1):
 
-- macOS (Apple Silicon): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.0/Ngeshare-Desktop-1.0.0-aarch64.dmg
-- Windows (x64): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.0/Ngeshare-Desktop-1.0.0-x64-setup.exe
-- Linux (amd64 .deb): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.0/Ngeshare-Desktop-1.0.0-amd64.deb
+- macOS (Apple Silicon): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.1/Ngeshare-Desktop-1.0.1-aarch64.dmg
+- Windows (x64): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.1/Ngeshare-Desktop-1.0.1-x64-setup.exe
+- Linux (amd64 .deb): https://ngeflow.github.io/faster-desktop-releases/downloads/1.0.1/Ngeshare-Desktop-1.0.1-amd64.deb
 
-From 1.0.0 the app updates itself (signed updates from the `mygo-v*` GitHub releases here). Installs of 0.16.x cannot update into it: install 1.0.0 once by hand.
+From 1.0.0 the app updates itself (signed updates from the `mygo-v*` GitHub releases here). Installs of 0.16.x cannot update into it: install 1.0.1 (or 1.0.0) once by hand.
 
 ## Docs
 
